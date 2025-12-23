@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 250px;
+      padding: 15px;
+      font-family: Arial, sans-serif;
+    }
+    h3 {
+      margin-top: 0;
+      color: #ff0000;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+      margin-right: 10px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+    }
+    input:checked + .slider {
+      background-color: #2196F3;
+    }
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+    .slider.round {
+      border-radius: 24px;
+    }
+    .slider.round:before {
+      border-radius: 50%;
+    }
+    .option {
+      display: flex;
+      align-items: center;
+      margin: 8px 0;
+    }
+    .option label {
+      flex: 1;
+      cursor: pointer;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 8px;
+      background-color: #2196F3;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0b7dda;
+    }
+  </style>
+</head>
+<body>
+  <h3>YouTube Stats Hider</h3>
+  
+  <div class="option">
+    <label class="switch">
+      <input type="checkbox" id="hideViews" checked>
+      <span class="slider round"></span>
+    </label>
+    <label for="hideViews">Hide View Counts</label>
+  </div>
+  
+  <div class="option">
+    <label class="switch">
+      <input type="checkbox" id="hideLikes" checked>
+      <span class="slider round"></span>
+    </label>
+    <label for="hideLikes">Hide Like Counts</label>
+  </div>
+  
+  <div class="option">
+    <label class="switch">
+      <input type="checkbox" id="hideSubscribers" checked>
+      <span class="slider round"></span>
+    </label>
+    <label for="hideSubscribers">Hide Subscriber Counts</label>
+  </div>
+  
+  <div class="option">
+    <label class="switch">
+      <input type="checkbox" id="hideCommentsCount" checked>
+      <span class="slider round"></span>
+    </label>
+    <label for="hideCommentsCount">Hide Comment Counts</label>
+  </div>
+  
+  <div class="option">
+    <label class="switch">
+      <input type="checkbox" id="hideVideoCount">
+      <span class="slider round"></span>
+    </label>
+    <label for="hideVideoCount">Hide Video Counts</label>
+  </div>
+  
+  <div class="option">
+    <label class="switch">
+      <input type="checkbox" id="hideRecommendationStats" checked>
+      <span class="slider round"></span>
+    </label>
+    <label for="hideRecommendationStats">Hide Recommendation Stats</label>
+  </div>
+  
+  <button id="saveBtn">Save Settings</button>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
